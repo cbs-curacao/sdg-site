@@ -121,7 +121,7 @@ var translations = {
         
         Indicator 7.b.1 -
         
-        Installed renewable energy-generating capacity in developing countries (in watts per capita) - Indicators For The Sustainable Development Goals
+        Installed renewable energy-generating capacity in developing and developed countries (in watts per capita) - Indicators For The Sustainable Development Goals
     </title>
 
 
@@ -145,7 +145,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261214022536">
+        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261214024930">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -295,7 +295,7 @@ layout-indicator-iframe
                         
                         Indicator 7.b.1
                         
-                        <span class="lead-copy">Installed renewable energy-generating capacity in developing countries (in watts per capita)</span>
+                        <span class="lead-copy">Installed renewable energy-generating capacity in developing and developed countries (in watts per capita)</span>
                     </h1>
                 </div>
             </div>
@@ -304,6 +304,18 @@ layout-indicator-iframe
 </div>
 <div id="main-content" class="container goal-7" role="main">
   
+<div class="row alert warning" id="data-notice">
+  <div class="col-xs-2 col-sm-1">
+    <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+  </div>
+  <div class="col-xs-10 col-sm-11 data-notice">
+    <div class="notice-heading" role="alert"><p>National definition</p>
+</div>
+    <div><p>CBS compiled these figures from capacity data published by the Regulatory Authority of Curaçao (RAC) and from CBS population figures. They have not yet been validated with the data owners (Aqualectra and RAC). They are published to give a first view of renewable electricity capacity in Curaçao. The points where the figures depart from the UN definition, and the data still missing, are listed in the national metadata.</p>
+</div>
+  </div>
+</div>
+
 
   
 
@@ -323,30 +335,494 @@ layout-indicator-iframe
   data-indicatorid='indicator_7-b-1'
   data-id="7-b-1"
   data-country="Curaçao"
-  data-charttitle="Installed renewable energy-generating capacity in developing countries (in watts per capita)"
+  data-charttitle="Installed renewable electricity-generating capacity, Curaçao"
   data-charttitles="[]"
-  data-measurementunit=""
+  data-measurementunit="Watts per capita; megawatts"
   data-xaxislabel=""
-  data-showdata="false"
-  data-graphtype="line"
+  data-showdata="true"
+  data-graphtype="bar"
   data-graphtypes="null"
   data-geocoderegex=""
   data-showmap="false"
   data-startvalues="[]"
   data-graphlimits="[]"
-  data-stackeddisaggregation=""
+  data-stackeddisaggregation="Type of renewable technology"
   data-graphannotations="[]"
   data-graphtargetlines="null"
   data-graphseriesbreaks="null"
   data-indicatordownloads="null"
-  data-dataschema="{&quot;fields&quot;:[{&quot;name&quot;:&quot;Year&quot;,&quot;type&quot;:&quot;number&quot;,&quot;title&quot;:&quot;Year&quot;},{&quot;name&quot;:&quot;Value&quot;,&quot;type&quot;:&quot;number&quot;,&quot;title&quot;:&quot;Value&quot;}]}"
+  data-dataschema="{&quot;fields&quot;:[{&quot;name&quot;:&quot;Year&quot;,&quot;type&quot;:&quot;integer&quot;,&quot;title&quot;:&quot;Year&quot;},{&quot;name&quot;:&quot;Series&quot;,&quot;type&quot;:&quot;string&quot;,&quot;constraints&quot;:{&quot;enum&quot;:[&quot;Installed renewable electricity-generating capacity per capita&quot;,&quot;Installed renewable electricity-generating capacity&quot;,&quot;&quot;]},&quot;title&quot;:&quot;Series&quot;},{&quot;name&quot;:&quot;Units&quot;,&quot;type&quot;:&quot;string&quot;,&quot;constraints&quot;:{&quot;enum&quot;:[&quot;Watts per capita&quot;,&quot;Megawatts&quot;,&quot;&quot;]},&quot;title&quot;:&quot;Units&quot;},{&quot;name&quot;:&quot;Type of renewable technology&quot;,&quot;type&quot;:&quot;string&quot;,&quot;constraints&quot;:{&quot;enum&quot;:[&quot;Wind&quot;,&quot;Solar photovoltaic&quot;,&quot;&quot;]},&quot;title&quot;:&quot;Type of renewable technology&quot;},{&quot;name&quot;:&quot;COMMENT_OBS&quot;,&quot;type&quot;:&quot;string&quot;,&quot;title&quot;:&quot;COMMENT_OBS&quot;},{&quot;name&quot;:&quot;Value&quot;,&quot;type&quot;:&quot;number&quot;,&quot;title&quot;:&quot;Value&quot;}]}"
   data-compositebreakdownlabel=""
   data-precision="[]"
   data-proxy=""
   data-proxyseries="null"
 >
   
-  <div id="indicator-main" class="indicator-main col-md-12">
+  <span role="status" class="visually-hidden" id="indicator-data-view-status"></span>
+  <span role="status" class="visually-hidden" id="indicator-data-unit-status"></span>
+  <span role="status" class="visually-hidden" id="indicator-data-series-status"></span>
+  <div id="indicator-sidebar" class="indicator-sidebar col-md-3">
+    <div id="serieses"></div>
+<div id="units"></div>
+<div id="toolbar">
+  <span id="series-help">
+    <h4>Sub-categories</h4>
+    <p>Choose categories from the dropdowns below to see different breakdowns of the data. Some will not be available until a higher level is chosen.</p>
+  </span>
+  <div id="fields">
+    <p class="async-loading" data-img="/sdg-site/assets/img/loading-small.gif"></p>
+  </div>
+</div>
+
+  </div>
+  <div id="indicator-main" class="indicator-main col-md-9">
+    
+
+
+
+
+<div id="headlineTable">
+
+  <div id="datatables">
+
+    
+    <a role="button" href="https://cbs-curacao.github.io/sdg-data/en/headline/7-b-1.csv" class="btn btn-primary btn-download" download="indicator_7-b-1.csv" tabindex="0" role="button">Download headline data (.csv)</a>
+    
+    <a role="button" href="https://cbs-curacao.github.io/sdg-data/en/data/7-b-1.csv" class="btn btn-primary btn-download" download='indicator_7-b-1.csv' tabindex='0' role='button'>Download source data (.csv)</a>
+
+    <p class="no-js-disaggregation-hint">Download source data for disaggregations (.csv)</p>
+
+    
+    <h3>Headline data</h3>
+    <table class="table-responsive table table-hover dataTable no-footer" role="grid">
+      <caption>Installed renewable electricity-generating capacity, Curaçao</caption>
+      <thead>
+        
+        
+        <th scope="col">Year</th>
+        
+        
+        
+        <th scope="col">Value</th>
+        
+        
+        
+        <th scope="col">Units</th>
+        
+        
+        
+        <th scope="col">Series</th>
+        
+        
+        
+        <th scope="col" class="table-value">COMMENT_OBS</th>
+        
+        
+      </thead>
+      <tbody>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>408.0</td>
+          
+          
+          
+          <td>Watts per capita</td>
+          
+          
+          
+          <td>Installed renewable electricity-generating capacity per capita</td>
+          
+          
+          
+          <td class="table-value">Wind 46.5 MW plus registered rooftop solar 16.6 MWp. Population 154,654 (CBS, average of 1 January 2023 and 2024).</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>558.5</td>
+          
+          
+          
+          <td>Watts per capita</td>
+          
+          
+          
+          <td>Installed renewable electricity-generating capacity per capita</td>
+          
+          
+          
+          <td class="table-value">Wind 69 MW plus registered rooftop solar 18.1 MWp. Population 155,967 (CBS, average of 1 January 2024 and 2025).</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>562.8</td>
+          
+          
+          
+          <td>Watts per capita</td>
+          
+          
+          
+          <td>Installed renewable electricity-generating capacity per capita</td>
+          
+          
+          
+          <td class="table-value">Wind 70 MW plus registered rooftop solar 18.4 MWp. Population 157,061 (CBS, average of 1 January 2025 and 2026). RAC Curaçao Energy Report 2025 is a draft (November 2026); value may be revised.</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>63.1</td>
+          
+          
+          
+          <td>Megawatts</td>
+          
+          
+          
+          <td>Installed renewable electricity-generating capacity</td>
+          
+          
+          
+          <td class="table-value">Wind 46.5 MW plus registered rooftop solar 16.6 MWp.</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>87.1</td>
+          
+          
+          
+          <td>Megawatts</td>
+          
+          
+          
+          <td>Installed renewable electricity-generating capacity</td>
+          
+          
+          
+          <td class="table-value">Wind 69 MW plus registered rooftop solar 18.1 MWp.</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>88.4</td>
+          
+          
+          
+          <td>Megawatts</td>
+          
+          
+          
+          <td>Installed renewable electricity-generating capacity</td>
+          
+          
+          
+          <td class="table-value">Wind 70 MW plus registered rooftop solar 18.4 MWp. RAC Curaçao Energy Report 2025 is a draft (November 2026); value may be revised.</td>
+          
+          
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </div>
+
+  
+  <div id="datatableFooter">
+    
+    <p>Source: Regulatory Authority of Curaçao (RAC)</p>
+    
+    
+    <p>Geographical Area: </p>
+    
+    
+    <p>Unit of Measurement: Watts per capita; megawatts</p>
+    
+    
+    <p>Footnote: Wind capacity plus registered rooftop solar capacity, divided by the CBS average population. Rooftop solar that is not registered with RAC is not included: Aqualectra estimates about 30 MW of rooftop solar in total, against 18.4 MWp registered in 2025. IRENA, the UN custodian agency, publishes lower values for Curaçao (326.9 watts per capita for 2023), mainly because it uses a higher population estimate (see Comparability).</p>
+    
+  </div>
+  
+
+</div>
+
+
+<section>
+
+  <p class="async-loading" data-img="/sdg-site/assets/img/loading-small.gif"></p>
+
+  <div class="async-loaded mt-4" style="display:none;">
+
+    <div style="display: none;">
+    <span id="table-alternative">For tabular data alternative see Table tab.</span>
+  </div>
+  <ul class="nav nav-tabs non-stacking-tabs data-view" role="tablist">
+    
+    <li role="presentation"
+      class="
+        nav-item
+        
+        
+      ">
+      <button
+        class="nav-link active"
+        data-bs-toggle="tab"
+        role="tab"
+        type="button"
+        
+          id="tab-chartview"
+          data-bs-target="#chartview"
+          aria-controls="chartview"
+          aria-describedby="table-alternative"
+          data-on="click"
+data-event-category="Tab change"
+data-event-action="Change data view"
+data-event-label="Change to Chart tab"
+
+        
+      >Chart</button>
+    </li>
+    
+    <li role="presentation"
+      class="
+        nav-item
+        
+        
+      ">
+      <button
+        class="nav-link "
+        data-bs-toggle="tab"
+        role="tab"
+        type="button"
+        
+          id="tab-tableview"
+          data-bs-target="#tableview"
+          aria-controls="tableview"
+          data-on="click"
+data-event-category="Tab change"
+data-event-action="Change data view"
+data-event-label="Change to Table tab"
+
+        
+      >Table</button>
+    </li>
+    
+  </ul>
+  
+    <div class="tab-content data-view">
+    
+      
+        <div role="tabpanel" class="tab-pane active" id="chartview">
+          
+
+    <div id="dataset-size-warning" style="display:none" role="alert">
+      <i class="fa fa-bolt"><span class="sr-only">Warning:</span></i>
+      There are too many datasets to show on the chart. Not all will be shown until you remove some selections.
+    </div>
+
+    
+    <div id="selectionsChart">
+      <figure role="group">
+        <div id="chart-canvas">
+          <h4 id="chart-heading" class="chart-title">
+            Installed renewable electricity-generating capacity, Curaçao
+          </h4>
+          <div id="chart" class="plot-container">
+            <canvas
+    role="img"
+    aria-labelledby="chart-heading"
+    aria-describedby="table-alternative chart-annotations"
+    tabindex="0"
+ ></canvas>
+
+          </div>
+          <div id="plotLegend"></div>
+          
+
+
+
+<div id="selectionChartFooter" class="table-footer-text">
+  <h5 class="sr-only">Chart details</h5>
+    <dl>
+        
+        <dt>Source:</dt>
+        <dd>Regulatory Authority of Curaçao (RAC), Central Bureau of Statistics Curaçao (CBS)</dd>
+        
+
+        
+
+        <dt class="data-controlled-footer-field unit-from-data">Unit of Measurement:</dt>
+        <dd class="data-controlled-footer-field unit-from-data"></dd>
+
+        
+
+        
+        <dt>Footnote:</dt>
+        <dd>Wind capacity plus registered rooftop solar capacity, divided by the CBS average population. Rooftop solar that is not registered with RAC is not included: Aqualectra estimates about 30 MW of rooftop solar in total, against 18.4 MWp registered in 2025. IRENA, the UN custodian agency, publishes lower values for Curaçao (326.9 watts per capita for 2023), mainly because it uses a higher population estimate (see Comparability).</dd>
+        
+
+        
+
+        
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        >Footnote:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        ></dd>
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        >Data last updated:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        ></dd>
+        
+        
+    </dl>
+    
+    <dl class="observation-attribute-list"></dl>
+    
+</div>
+
+        </div>
+      </figure>
+      <div id="chartSelectionDownload" class="clearfix">
+        <button
+          id="btnSave"
+          title="Download chart image as PNG"
+          aria-label="Download chart image as PNG"
+          class='btn btn-primary btn-download'>
+          Download chart image (.png)
+        </button><!--
+   --></div>
+    </div>
+
+
+
+        </div>
+      
+    
+      
+        <div role="tabpanel" class="tab-pane " id="tableview">
+          <div style="display: none;">
+            <span id="column-sort-info">Click to sort by this column</span>
+          </div>
+          <div id="selectionsTable"></div>
+<dl id="tableTargetLines" class="clearfix"></dl>
+
+
+
+
+<div id="selectionTableFooter" class="table-footer-text">
+  <h5 class="sr-only">Chart details</h5>
+    <dl>
+        
+        <dt>Source:</dt>
+        <dd>Regulatory Authority of Curaçao (RAC), Central Bureau of Statistics Curaçao (CBS)</dd>
+        
+
+        
+
+        <dt class="data-controlled-footer-field unit-from-data">Unit of Measurement:</dt>
+        <dd class="data-controlled-footer-field unit-from-data"></dd>
+
+        
+
+        
+        <dt>Footnote:</dt>
+        <dd>Wind capacity plus registered rooftop solar capacity, divided by the CBS average population. Rooftop solar that is not registered with RAC is not included: Aqualectra estimates about 30 MW of rooftop solar in total, against 18.4 MWp registered in 2025. IRENA, the UN custodian agency, publishes lower values for Curaçao (326.9 watts per capita for 2023), mainly because it uses a higher population estimate (see Comparability).</dd>
+        
+
+        
+
+        
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        >Footnote:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        ></dd>
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        >Data last updated:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        ></dd>
+        
+        
+    </dl>
+    
+    <dl class="observation-attribute-list"></dl>
+    
+</div>
+
+<div id="tableSelectionDownload" class="clearfix"></div>
+
+        </div>
+      
+    
+  </div>
+  
+
+  </div>
+
+</section>
+
   
   <div class="mt-4">
 <ul class="nav nav-tabs" role="tablist">
@@ -576,6 +1052,95 @@ data-event-label="Change to Publications tab"
       
       
       
+      
+      <tr>
+        <th scope="row">Data collection calendar </th>
+        <td>
+          
+            <p>Annual, based on the RAC Curaçao Energy Report.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Data release calendar </th>
+        <td>
+          
+            <p>Updated after RAC publishes its Curaçao Energy Report, normally in the fourth quarter of the following year.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Comment and limitations </th>
+        <td>
+          
+            <p>These figures depart from the UN definition, or are incomplete, in the following ways. (1) Unregistered rooftop solar is not included. Aqualectra estimates about 30 MW of rooftop solar in total. With that estimate, the 2025 value would be about 637 watts per capita instead of 563. (2) Solar capacity is the DC peak capacity (MWp) of the RAC solar register, which runs from November to October. The UN definition uses net maximum electrical capacity at the end of the calendar year; AC capacity is normally lower than DC peak capacity. (3) RAC does not state whether wind capacity refers to 31 December. The change from 69 MW (2024) to 70 MW (2025) is not explained in the reports. (4) Solar installations outside the RAC register (for example utility-scale, industrial or off-grid systems) are not covered. Battery storage (25 MW in 2025) is not generating capacity and is not counted. (5) The 2025 value is based on a draft version of the RAC Curaçao Energy Report 2025 (November 2026) and may be revised. (6) The series starts in 2023 because earlier RAC reports do not publish wind capacity. Registered solar capacity is available from 2017. CBS is requesting year-end wind and solar capacity series from Aqualectra and RAC to extend the series and to replace these compiled figures with data from the owners.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Method of computation </th>
+        <td>
+          
+            <p>Numerator: installed wind capacity (MW) plus registered rooftop solar photovoltaic capacity (MWp). Denominator: average population of the year, calculated as the mean of the CBS population on 1 January of that year and of the following year (the same method RAC uses). Watts per capita = capacity in MW x 1,000,000 / average population. Wind capacity: 46.5 MW in 2023 (RAC Curaçao Energy Report 2023), 69 MW in 2024 (RAC Curaçao Energy Report 2024) and 70 MW in 2025 (RAC Curaçao Energy Report 2025, draft). Registered rooftop solar capacity: 16.6 MWp in 2023, 18.1 MWp in 2024 and 18.4 MWp in 2025 (RAC solar register, as shown in the 2025 report). Average population: 154,654 in 2023 (153,488 and 155,819), 155,967 in 2024 (155,819 and 156,115) and 157,061 in 2025 (156,115 and 158,006). No other renewable technologies (bioenergy, hydropower, geothermal or marine energy) are reported for Curaçao.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
         
           
       
@@ -606,28 +1171,19 @@ data-event-label="Change to Publications tab"
       
       
       
-        
+      
+      <tr>
+        <th scope="row">Comparability/deviation from international standards </th>
+        <td>
           
-      
-      
-      
-        
+            <p>IRENA, the custodian agency, publishes this indicator for Curaçao as estimated data in the UN SDG Global Database (series EG_EGY_RNEW): 326.9 watts per capita for 2023 (wind 254.8, solar 72.1) and 453.5 for 2024 (wind 376.0, solar 77.4), consulted on 24 November 2026. IRENA divides by the UN World Population Prospects mid-year estimate. Dividing the installed wind capacity by IRENA’s wind value implies a population of about 183,500, around 18% above the CBS population. With that population, the national 2023 capacity would give about 344 watts per capita; the remaining difference is solar capacity (16.6 MWp registered, against about 13 MW implied in the IRENA figures). The same indicator is used for SDG 12.a.1.</p>
+
           
-      
-      
-      
+        </td>
+        </tr>
         
-          
       
-      
-      
-        
-          
-      
-      
-      
-        
-          
+  
       
       
       
@@ -636,38 +1192,33 @@ data-event-label="Change to Publications tab"
       
       
       
-        
+      
+      <tr>
+        <th scope="row">Data last updated </th>
+        <td>
           
-      
-      
-      
-        
+            Dec 13, 2026
           
-      
-      
-      
+        </td>
+        </tr>
         
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Metadata last updated </th>
+        <td>
           
-      
-      
-      
+            Dec 13, 2026
+          
+        </td>
+        </tr>
         
-          
       
-      
-      
-        
-          
-      
-      
-      
-        
-          
-      
-      
-      
-        
-          
+  
   
   
   
@@ -982,6 +1533,504 @@ data-event-label="Change to Publications tab"
 
 
 
+  <div class="row">
+  
+    
+    
+    <div class="col-md-6">
+      
+      
+        <h4>Source 1</h4>
+      
+      <table class="table metadata-content">
+  <tbody>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Organisation </th>
+        <td>
+          
+            <p>Regulatory Authority of Curaçao (RAC)</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Periodicity </th>
+        <td>
+          
+            <p>Annual</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Geographical coverage </th>
+        <td>
+          
+            <p>Curaçao</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Link to data source </th>
+        <td>
+          
+            
+            
+            
+            
+            
+              <a href="https://www.rac.cw" target="_blank">
+                Regulatory Authority of Curaçao <span class="visuallyhidden">opens in a new window</span>
+              </a>
+            
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Release date </th>
+        <td>
+          
+            November 2026 (2025 report, draft)
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Statistical classification </th>
+        <td>
+          
+            <p>Administrative data (regulatory reporting by Aqualectra and the RAC solar register)</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Contact details </th>
+        <td>
+          
+            <p>Regulatory Authority of Curaçao (RAC)</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Other information </th>
+        <td>
+          
+            <p>Wind capacity data originate from Aqualectra. Rooftop solar capacity comes from the RAC register of solar installations.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </tbody>
+</table>
+
+    </div>
+    
+    
+    
+    <div class="col-md-6">
+      
+      
+        <h4>Source 2</h4>
+      
+      <table class="table metadata-content">
+  <tbody>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Organisation </th>
+        <td>
+          
+            <p>Central Bureau of Statistics Curaçao (CBS)</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Geographical coverage </th>
+        <td>
+          
+            <p>Curaçao</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Link to data source </th>
+        <td>
+          
+            
+            
+            
+            
+            
+              <a href="https://www.cbs.cw/population" target="_blank">
+                CBS population statistics <span class="visuallyhidden">opens in a new window</span>
+              </a>
+            
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </tbody>
+</table>
+
+    </div>
+    
+  </div>
+
 
             </article>
         </div>
@@ -1045,13 +2094,13 @@ data-event-label="Change to Publications tab"
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Search';</script>
 
-<script src='/sdg-site/assets/js/sdg.js?v=20261214022536'></script>
+<script src='/sdg-site/assets/js/sdg.js?v=20261214024930'></script>
 
 
 
     
     
-    <script src="/sdg-site/assets/js/custom.js?v=20261214022536"></script><script>
+    <script src="/sdg-site/assets/js/custom.js?v=20261214024930"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
