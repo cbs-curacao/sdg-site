@@ -140,7 +140,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261214024930">
+        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261214151346">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -595,8 +595,32 @@ data-event-label="high"
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.COLL_METHOD'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('FREQ_COLL', "Irregular; collected in the Social Survey (Enkuesta Sosial).");
+        var propertyEditor = editor.getEditor('root.FREQ_COLL');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: FREQ_COLL');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.FREQ_COLL'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('REL_CAL_POLICY', "Updated when a new survey with the ICT module is published.");
+        var propertyEditor = editor.getEditor('root.REL_CAL_POLICY');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: REL_CAL_POLICY');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.REL_CAL_POLICY'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.DATA_SOURCE'));
@@ -609,8 +633,32 @@ data-event-label="high"
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.RATIONALE'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('REC_USE_LIM', "These figures depart from the UN definition in the following ways. (1) Device: the UN indicator covers activities carried out on any device, including smartphones. ES 2025 asked about the activities only for computer use (desktop, laptop or tablet). Activities carried out only on a smartphone are not counted, so the figures are likely to underestimate ICT skills, especially for skills that are commonly used on smartphones (for example sending e-mails with attachments or transferring files). (2) Types of skill: ES 2025 covers the nine original ITU skills. The newer skills in the ITU list (for example on online security, privacy settings or verifying the reliability of information found online) were not asked. (3) Age: the indicator covers all persons aged 15 and over, with no upper age limit. ITU asks countries to cover at least ages 15 to 74, so the 65+ group is included here but may be excluded in other countries' figures. (4) Proxy answers: for persons aged 15 and younger, answers were given by another household member (proxy interview). This applies to the 15-year-olds in the 15-24 age group. (5) Sample survey: figures are weighted estimates and are subject to sampling error, especially for small groups (for example by age group).");
+        var propertyEditor = editor.getEditor('root.REC_USE_LIM');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: REC_USE_LIM');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.REC_USE_LIM'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('DATA_COMP', "Numerator: weighted number of persons aged 15 and over who used a computer in the last three months and reported carrying out the activity on a computer in the last three months. Denominator: weighted number of persons aged 15 and over who answered yes or no to the question on computer use; persons who did not use a computer are included in the denominator and counted as not having the skill. Persons who answered \"don't know\" or refused, or with no answer, are excluded from the denominator. Each type of skill is calculated separately; a person can have more than one skill.");
+        var propertyEditor = editor.getEditor('root.DATA_COMP');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: DATA_COMP');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.DATA_COMP'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.DATA_VALIDATION'));
@@ -625,12 +673,48 @@ data-event-label="high"
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.COVERAGE'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('COMPARABILITY', "ITU, the custodian agency, collects this indicator from national household surveys on ICT use (series SE_ADT_ACTS). Because of the device restriction described under limitations, the Curaçao figures are not fully comparable with countries that measure skills on any device.");
+        var propertyEditor = editor.getEditor('root.COMPARABILITY');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: COMPARABILITY');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.COMPARABILITY'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.OTHER_DOC'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('national_data_updated_date', "2026-12-14");
+        var propertyEditor = editor.getEditor('root.national_data_updated_date');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: national_data_updated_date');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.national_data_updated_date'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('national_metadata_updated_date', "2026-12-14");
+        var propertyEditor = editor.getEditor('root.national_metadata_updated_date');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: national_metadata_updated_date');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.national_metadata_updated_date'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.un_designated_tier'));
@@ -766,13 +850,13 @@ data-event-label="high"
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Search';</script>
 
-<script src='/sdg-site/assets/js/sdg.js?v=20261214024930'></script>
+<script src='/sdg-site/assets/js/sdg.js?v=20261214151346'></script>
 
 
 
     
     
-    <script src="/sdg-site/assets/js/custom.js?v=20261214024930"></script><script>
+    <script src="/sdg-site/assets/js/custom.js?v=20261214151346"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
