@@ -140,7 +140,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261214155636">
+        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261214161558">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -595,8 +595,32 @@ data-event-label="high"
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.COLL_METHOD'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('FREQ_COLL', "Annual, based on the RAC Curaçao Energy Report.");
+        var propertyEditor = editor.getEditor('root.FREQ_COLL');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: FREQ_COLL');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.FREQ_COLL'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('REL_CAL_POLICY', "Updated after RAC publishes its Curaçao Energy Report, normally in the fourth quarter of the following year.");
+        var propertyEditor = editor.getEditor('root.REL_CAL_POLICY');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: REL_CAL_POLICY');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.REL_CAL_POLICY'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.DATA_SOURCE'));
@@ -609,8 +633,32 @@ data-event-label="high"
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.RATIONALE'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('REC_USE_LIM', "These figures depart from the UN definition, or are incomplete, in the following ways. (1) Unregistered rooftop solar is not included. Aqualectra estimates about 30 MW of rooftop solar in total. With that estimate, the 2025 value would be about 637 watts per capita instead of 563. (2) Solar capacity is the DC peak capacity (MWp) of the RAC solar register, which runs from November to October. The UN definition uses net maximum electrical capacity at the end of the calendar year; AC capacity is normally lower than DC peak capacity. (3) RAC does not state whether wind capacity refers to 31 December. The change from 69 MW (2024) to 70 MW (2025) is not explained in the reports. (4) Solar installations outside the RAC register (for example utility-scale, industrial or off-grid systems) are not covered. Battery storage (25 MW in 2025) is not generating capacity and is not counted. (5) The 2025 value is based on a draft version of the RAC Curaçao Energy Report 2025 (November 2026) and may be revised. (6) The series starts in 2023 because earlier RAC reports do not publish wind capacity. Registered solar capacity is available from 2017. CBS is requesting year-end wind and solar capacity series from Aqualectra and RAC to extend the series and to replace these compiled figures with data from the owners.");
+        var propertyEditor = editor.getEditor('root.REC_USE_LIM');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: REC_USE_LIM');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.REC_USE_LIM'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('DATA_COMP', "Numerator: installed wind capacity (MW) plus registered rooftop solar photovoltaic capacity (MWp). Denominator: average population of the year, calculated as the mean of the CBS population on 1 January of that year and of the following year (the same method RAC uses). Watts per capita = capacity in MW x 1,000,000 / average population. Wind capacity: 46.5 MW in 2023 (RAC Curaçao Energy Report 2023), 69 MW in 2024 (RAC Curaçao Energy Report 2024) and 70 MW in 2025 (RAC Curaçao Energy Report 2025, draft). Registered rooftop solar capacity: 16.6 MWp in 2023, 18.1 MWp in 2024 and 18.4 MWp in 2025 (RAC solar register, as shown in the 2025 report). Average population: 154,654 in 2023 (153,488 and 155,819), 155,967 in 2024 (155,819 and 156,115) and 157,061 in 2025 (156,115 and 158,006). No other renewable technologies (bioenergy, hydropower, geothermal or marine energy) are reported for Curaçao.");
+        var propertyEditor = editor.getEditor('root.DATA_COMP');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: DATA_COMP');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.DATA_COMP'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.DATA_VALIDATION'));
@@ -625,12 +673,48 @@ data-event-label="high"
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.COVERAGE'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('COMPARABILITY', "IRENA, the custodian agency, publishes this indicator for Curaçao as estimated data in the UN SDG Global Database (series EG_EGY_RNEW): 326.9 watts per capita for 2023 (wind 254.8, solar 72.1) and 453.5 for 2024 (wind 376.0, solar 77.4), consulted on 24 November 2026. IRENA divides by the UN World Population Prospects mid-year estimate. Dividing the installed wind capacity by IRENA's wind value implies a population of about 183,500, around 18% above the CBS population. With that population, the national 2023 capacity would give about 344 watts per capita; the remaining difference is solar capacity (16.6 MWp registered, against about 13 MW implied in the IRENA figures). The same indicator is used for SDG 7.b.1.");
+        var propertyEditor = editor.getEditor('root.COMPARABILITY');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: COMPARABILITY');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.COMPARABILITY'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.OTHER_DOC'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('national_data_updated_date', "2026-12-14");
+        var propertyEditor = editor.getEditor('root.national_data_updated_date');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: national_data_updated_date');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.national_data_updated_date'));
 
+    
+      try {
+        var currentValue = normalizeCurrentValue('national_metadata_updated_date', "2026-12-14");
+        var propertyEditor = editor.getEditor('root.national_metadata_updated_date');
+        propertyEditor.setValue(null);
+        propertyEditor.setValue(currentValue);
+        
+      }
+      catch (e) {
+        console.log(e.message);
+        console.log('Unable to set config key: national_metadata_updated_date');
+      }
     propertyEditorAccessibilityFixes(editor.getEditor('root.national_metadata_updated_date'));
 
     propertyEditorAccessibilityFixes(editor.getEditor('root.un_designated_tier'));
@@ -766,13 +850,13 @@ data-event-label="high"
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Search';</script>
 
-<script src='/sdg-site/assets/js/sdg.js?v=20261214155636'></script>
+<script src='/sdg-site/assets/js/sdg.js?v=20261214161558'></script>
 
 
 
     
     
-    <script src="/sdg-site/assets/js/custom.js?v=20261214155636"></script><script>
+    <script src="/sdg-site/assets/js/custom.js?v=20261214161558"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
