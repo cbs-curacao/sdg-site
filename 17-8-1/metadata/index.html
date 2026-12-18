@@ -140,7 +140,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261216182703">
+        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261218145951">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -597,7 +597,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('FREQ_COLL', "Irregular; household surveys with an ICT module (2017, 2025).");
+        var currentValue = normalizeCurrentValue('FREQ_COLL', "Irregular; household surveys with an ICT module.");
         var propertyEditor = editor.getEditor('root.FREQ_COLL');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -635,7 +635,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('REC_USE_LIM', "(1) Age: the indicator covers all persons aged 6 and over. ITU has no fixed age scope and countries use different minimum ages (often 15 to 74 as the minimum), so figures for other countries may refer to a different population. (2) Change over time: 2017 and 2025 come from different surveys (a dedicated ICT and Media Survey in 2017 and the multi-topic Social Survey in 2025), with differences in sample design, weighting and question wording. The change between the two years should be read as indicative. (3) Proxy answers: in ES 2025, answers for persons aged 15 and younger were given by another household member (proxy interview). (4) Sample survey: figures are weighted estimates and are subject to sampling error, especially for small groups (for example the 75+ age group).");
+        var currentValue = normalizeCurrentValue('REC_USE_LIM', "(1) Age: the indicator covers all persons aged 6 and over. ITU has no fixed age scope and countries use different minimum ages (often 15 to 74 as the minimum), so figures for other countries may refer to a different population. (2) Proxy answers: in ES 2025, answers for persons aged 15 and younger were given by another household member (proxy interview). (3) Sample survey: figures are weighted estimates and are subject to sampling error, especially for small groups (for example the 75+ age group).");
         var propertyEditor = editor.getEditor('root.REC_USE_LIM');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -649,7 +649,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('DATA_COMP', "Numerator: weighted number of persons aged 6 and over who used the internet in the last three months. Denominator: weighted number of persons aged 6 and over. In 2025 (question Q155), persons who answered \"don't know\" or refused, or with no answer, are excluded from the denominator; unweighted base: 3,622 persons. The 2017 values are taken from the published CBS tables on media and internet use by age and sex (ICT and Media Survey 2017), not recalculated from microdata. The 2025 figures use the same age groups as the 2017 tables (6-14 to 65-74, and 75+).");
+        var currentValue = normalizeCurrentValue('DATA_COMP', "Numerator: weighted number of persons aged 6 and over who used the internet in the last three months. Denominator: weighted number of persons aged 6 and over. Persons who answered (question Q155) \"don't know\" or refused, or with no answer, are excluded from the denominator; unweighted base: 3,622 persons. Age groups: 6-14, 15-24, 25-34, 35-44, 45-54, 55-64, 65-74 and 75+.");
         var propertyEditor = editor.getEditor('root.DATA_COMP');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -675,7 +675,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('COMPARABILITY', "ITU, the custodian agency, publishes this indicator for Curaçao in the UN SDG Global Database and the ITU DataHub. The latest ITU value for Curaçao is 68.1% for 2017, close to the CBS 2017 value of 68.2%. The 2025 value has not yet been published by ITU.");
+        var currentValue = normalizeCurrentValue('COMPARABILITY', "ITU, the custodian agency, publishes this indicator for Curaçao in the UN SDG Global Database and the ITU DataHub. The 2025 value has not yet been published by ITU.");
         var propertyEditor = editor.getEditor('root.COMPARABILITY');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -691,7 +691,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('national_data_updated_date', "2026-12-16");
+        var currentValue = normalizeCurrentValue('national_data_updated_date', "2026-12-18");
         var propertyEditor = editor.getEditor('root.national_data_updated_date');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -705,7 +705,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('national_metadata_updated_date', "2026-12-16");
+        var currentValue = normalizeCurrentValue('national_metadata_updated_date', "2026-12-18");
         var propertyEditor = editor.getEditor('root.national_metadata_updated_date');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -850,13 +850,13 @@ data-event-label="high"
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Search';</script>
 
-<script src='/sdg-site/assets/js/sdg.js?v=20261216182703'></script>
+<script src='/sdg-site/assets/js/sdg.js?v=20261218145951'></script>
 
 
 
     
     
-    <script src="/sdg-site/assets/js/custom.js?v=20261216182703"></script><script>
+    <script src="/sdg-site/assets/js/custom.js?v=20261218145951"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
