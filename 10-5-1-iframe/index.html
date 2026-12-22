@@ -145,7 +145,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261221135143">
+        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261222183527">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -313,6 +313,13 @@ layout-indicator-iframe
 
   
 
+<div class="row" id="page-content">
+  <div class="col-xs-12">
+    <p>This indicator shows seven Financial Soundness Indicators for the local commercial banks operating in Curaçao. At the end of 2025, Tier 1 capital was 23.3% of risk-weighted assets and non-performing loans were 3.9% of total gross loans. Use the series selector to view each indicator.</p>
+
+  </div>
+</div>
+
 
   
 
@@ -323,11 +330,11 @@ layout-indicator-iframe
   data-indicatorid='indicator_10-5-1'
   data-id="10-5-1"
   data-country="Curaçao"
-  data-charttitle="Financial Soundness Indicators"
+  data-charttitle="Financial Soundness Indicators, local commercial banks, Curaçao"
   data-charttitles="[]"
-  data-measurementunit=""
+  data-measurementunit="Percentage"
   data-xaxislabel=""
-  data-showdata="false"
+  data-showdata="true"
   data-graphtype="line"
   data-graphtypes="null"
   data-geocoderegex=""
@@ -339,14 +346,1846 @@ layout-indicator-iframe
   data-graphtargetlines="null"
   data-graphseriesbreaks="null"
   data-indicatordownloads="null"
-  data-dataschema="{&quot;fields&quot;:[{&quot;name&quot;:&quot;Year&quot;,&quot;type&quot;:&quot;number&quot;,&quot;title&quot;:&quot;Year&quot;},{&quot;name&quot;:&quot;Value&quot;,&quot;type&quot;:&quot;number&quot;,&quot;title&quot;:&quot;Value&quot;}]}"
+  data-dataschema="{&quot;fields&quot;:[{&quot;name&quot;:&quot;Year&quot;,&quot;type&quot;:&quot;integer&quot;,&quot;title&quot;:&quot;Year&quot;},{&quot;name&quot;:&quot;Series&quot;,&quot;type&quot;:&quot;string&quot;,&quot;constraints&quot;:{&quot;enum&quot;:[&quot;Regulatory Tier 1 capital to assets&quot;,&quot;Regulatory Tier 1 capital to risk-weighted assets&quot;,&quot;Non-performing loans net of provisions to capital&quot;,&quot;Non-performing loans to total gross loans&quot;,&quot;Return on assets&quot;,&quot;Liquid assets to short-term liabilities&quot;,&quot;Net open position in foreign exchange to capital&quot;,&quot;&quot;]},&quot;title&quot;:&quot;Series&quot;},{&quot;name&quot;:&quot;Units&quot;,&quot;type&quot;:&quot;string&quot;,&quot;constraints&quot;:{&quot;enum&quot;:[&quot;Percent&quot;,&quot;&quot;]},&quot;title&quot;:&quot;Units&quot;},{&quot;name&quot;:&quot;COMMENT_OBS&quot;,&quot;type&quot;:&quot;string&quot;,&quot;title&quot;:&quot;COMMENT_OBS&quot;},{&quot;name&quot;:&quot;Value&quot;,&quot;type&quot;:&quot;number&quot;,&quot;title&quot;:&quot;Value&quot;}]}"
   data-compositebreakdownlabel=""
   data-precision="[]"
   data-proxy=""
   data-proxyseries="null"
 >
   
-  <div id="indicator-main" class="indicator-main col-md-12">
+  <span role="status" class="visually-hidden" id="indicator-data-view-status"></span>
+  <span role="status" class="visually-hidden" id="indicator-data-unit-status"></span>
+  <span role="status" class="visually-hidden" id="indicator-data-series-status"></span>
+  <div id="indicator-sidebar" class="indicator-sidebar col-md-3">
+    <div id="serieses"></div>
+<div id="units"></div>
+<div id="toolbar">
+  <span id="series-help">
+    <h4>Sub-categories</h4>
+    <p>Choose categories from the dropdowns below to see different breakdowns of the data. Some will not be available until a higher level is chosen.</p>
+  </span>
+  <div id="fields">
+    <p class="async-loading" data-img="/sdg-site/assets/img/loading-small.gif"></p>
+  </div>
+</div>
+
+  </div>
+  <div id="indicator-main" class="indicator-main col-md-9">
+    
+
+
+
+
+<div id="headlineTable">
+
+  <div id="datatables">
+
+    
+    <a role="button" href="https://cbs-curacao.github.io/sdg-data/en/headline/10-5-1.csv" class="btn btn-primary btn-download" download="indicator_10-5-1.csv" tabindex="0" role="button">Download headline data (.csv)</a>
+    
+    <a role="button" href="https://cbs-curacao.github.io/sdg-data/en/data/10-5-1.csv" class="btn btn-primary btn-download" download='indicator_10-5-1.csv' tabindex='0' role='button'>Download source data (.csv)</a>
+
+    <p class="no-js-disaggregation-hint">Download source data for disaggregations (.csv)</p>
+
+    
+    <h3>Headline data</h3>
+    <table class="table-responsive table table-hover dataTable no-footer" role="grid">
+      <caption>Financial Soundness Indicators, local commercial banks, Curaçao</caption>
+      <thead>
+        
+        
+        <th scope="col">Year</th>
+        
+        
+        
+        <th scope="col">Value</th>
+        
+        
+        
+        <th scope="col">Units</th>
+        
+        
+        
+        <th scope="col">Series</th>
+        
+        
+        
+        <th scope="col" class="table-value">COMMENT_OBS</th>
+        
+        
+      </thead>
+      <tbody>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>13.63</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>13.43</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>12.35</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>12.62</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>13.98</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>15.34</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>15.67</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>15.37</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>12.96</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to assets</td>
+          
+          
+          
+          <td class="table-value">The fall in 2025 reflects a rise in total assets from structural developments in the banking sector, not a change in methodology (CBCS).</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>15.74</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>15.09</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>15.76</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>17.3</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>20.96</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>21.44</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>22.16</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>22.88</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>23.31</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Regulatory Tier 1 capital to risk-weighted assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>10.17</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>10.74</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>12.14</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>8.4</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>8.2</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>6.76</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>5.85</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>3.69</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>4.96</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans net of provisions to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>7.81</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>6.06</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>6.46</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>6.66</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>6.72</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>5.3</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>4.05</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>3.65</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>3.89</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Non-performing loans to total gross loans</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>1.02</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>1.14</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>1.07</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>0.92</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>1.45</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>2.19</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>2.02</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>2.29</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>2.39</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Return on assets</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>48.97</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>45.38</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>47.47</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>51.51</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>56.54</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>51.99</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>53.31</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>56.55</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>62.84</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Liquid assets to short-term liabilities</td>
+          
+          
+          
+          <td class="table-value">The rise in 2025 reflects changes in the balance-sheet structure of the banking sector, not a change in methodology (CBCS).</td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2017</td>
+          
+          
+          
+          <td>3.09</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2018</td>
+          
+          
+          
+          <td>4.29</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2019</td>
+          
+          
+          
+          <td>3.73</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2020</td>
+          
+          
+          
+          <td>2.24</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2021</td>
+          
+          
+          
+          <td>1.73</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2022</td>
+          
+          
+          
+          <td>2.26</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2023</td>
+          
+          
+          
+          <td>1.6</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2024</td>
+          
+          
+          
+          <td>1.57</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+        <tr>
+          
+          
+          <td>2025</td>
+          
+          
+          
+          <td>2.61</td>
+          
+          
+          
+          <td>Percent</td>
+          
+          
+          
+          <td>Net open position in foreign exchange to capital</td>
+          
+          
+          
+          <td class="table-value"></td>
+          
+          
+        </tr>
+        
+      </tbody>
+    </table>
+    
+  </div>
+
+  
+  <div id="datatableFooter">
+    
+    <p>Source: Centrale Bank van Curaçao en Sint Maarten (CBCS)</p>
+    
+    
+    <p>Geographical Area: </p>
+    
+    
+    <p>Unit of Measurement: Percentage</p>
+    
+    
+    <p>Footnote: Position as at 31 December of each year (Q4 value). Local commercial banks operating in Curaçao, island-level basis. Source: Centrale Bank van Curaçao en Sint Maarten (CBCS).</p>
+    
+  </div>
+  
+
+</div>
+
+
+<section>
+
+  <p class="async-loading" data-img="/sdg-site/assets/img/loading-small.gif"></p>
+
+  <div class="async-loaded mt-4" style="display:none;">
+
+    <div style="display: none;">
+    <span id="table-alternative">For tabular data alternative see Table tab.</span>
+  </div>
+  <ul class="nav nav-tabs non-stacking-tabs data-view" role="tablist">
+    
+    <li role="presentation"
+      class="
+        nav-item
+        
+        
+      ">
+      <button
+        class="nav-link active"
+        data-bs-toggle="tab"
+        role="tab"
+        type="button"
+        
+          id="tab-chartview"
+          data-bs-target="#chartview"
+          aria-controls="chartview"
+          aria-describedby="table-alternative"
+          data-on="click"
+data-event-category="Tab change"
+data-event-action="Change data view"
+data-event-label="Change to Chart tab"
+
+        
+      >Chart</button>
+    </li>
+    
+    <li role="presentation"
+      class="
+        nav-item
+        
+        
+      ">
+      <button
+        class="nav-link "
+        data-bs-toggle="tab"
+        role="tab"
+        type="button"
+        
+          id="tab-tableview"
+          data-bs-target="#tableview"
+          aria-controls="tableview"
+          data-on="click"
+data-event-category="Tab change"
+data-event-action="Change data view"
+data-event-label="Change to Table tab"
+
+        
+      >Table</button>
+    </li>
+    
+  </ul>
+  
+    <div class="tab-content data-view">
+    
+      
+        <div role="tabpanel" class="tab-pane active" id="chartview">
+          
+
+    <div id="dataset-size-warning" style="display:none" role="alert">
+      <i class="fa fa-bolt"><span class="sr-only">Warning:</span></i>
+      There are too many datasets to show on the chart. Not all will be shown until you remove some selections.
+    </div>
+
+    
+    <div id="selectionsChart">
+      <figure role="group">
+        <div id="chart-canvas">
+          <h4 id="chart-heading" class="chart-title">
+            Financial Soundness Indicators, local commercial banks, Curaçao
+          </h4>
+          <div id="chart" class="plot-container">
+            <canvas
+    role="img"
+    aria-labelledby="chart-heading"
+    aria-describedby="table-alternative chart-annotations"
+    tabindex="0"
+ ></canvas>
+
+          </div>
+          <div id="plotLegend"></div>
+          
+
+
+
+<div id="selectionChartFooter" class="table-footer-text">
+  <h5 class="sr-only">Chart details</h5>
+    <dl>
+        
+        <dt>Source:</dt>
+        <dd>Centrale Bank van Curaçao en Sint Maarten (CBCS)</dd>
+        
+
+        
+
+        <dt class="data-controlled-footer-field unit-from-data">Unit of Measurement:</dt>
+        <dd class="data-controlled-footer-field unit-from-data"></dd>
+
+        
+
+        
+        <dt>Footnote:</dt>
+        <dd>Position as at 31 December of each year (Q4 value). Local commercial banks operating in Curaçao, island-level basis. Source: Centrale Bank van Curaçao en Sint Maarten (CBCS).</dd>
+        
+
+        
+
+        
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        >Footnote:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        ></dd>
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        >Data last updated:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        ></dd>
+        
+        
+    </dl>
+    
+    <dl class="observation-attribute-list"></dl>
+    
+</div>
+
+        </div>
+      </figure>
+      <div id="chartSelectionDownload" class="clearfix">
+        <button
+          id="btnSave"
+          title="Download chart image as PNG"
+          aria-label="Download chart image as PNG"
+          class='btn btn-primary btn-download'>
+          Download chart image (.png)
+        </button><!--
+   --></div>
+    </div>
+
+
+
+        </div>
+      
+    
+      
+        <div role="tabpanel" class="tab-pane " id="tableview">
+          <div style="display: none;">
+            <span id="column-sort-info">Click to sort by this column</span>
+          </div>
+          <div id="selectionsTable"></div>
+<dl id="tableTargetLines" class="clearfix"></dl>
+
+
+
+
+<div id="selectionTableFooter" class="table-footer-text">
+  <h5 class="sr-only">Chart details</h5>
+    <dl>
+        
+        <dt>Source:</dt>
+        <dd>Centrale Bank van Curaçao en Sint Maarten (CBCS)</dd>
+        
+
+        
+
+        <dt class="data-controlled-footer-field unit-from-data">Unit of Measurement:</dt>
+        <dd class="data-controlled-footer-field unit-from-data"></dd>
+
+        
+
+        
+        <dt>Footnote:</dt>
+        <dd>Position as at 31 December of each year (Q4 value). Local commercial banks operating in Curaçao, island-level basis. Source: Centrale Bank van Curaçao en Sint Maarten (CBCS).</dd>
+        
+
+        
+
+        
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        >Footnote:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="COMMENT_TS"
+        ></dd>
+        
+        <dt
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        >Data last updated:</dt>
+        <dd
+          class="data-controlled-footer-field"
+          data-ts-attribute="DATA_LAST_UPDATE"
+        ></dd>
+        
+        
+    </dl>
+    
+    <dl class="observation-attribute-list"></dl>
+    
+</div>
+
+<div id="tableSelectionDownload" class="clearfix"></div>
+
+        </div>
+      
+    
+  </div>
+  
+
+  </div>
+
+</section>
+
   
   <div class="mt-4">
 <ul class="nav nav-tabs" role="tablist">
@@ -576,6 +2415,95 @@ data-event-label="Change to Publications tab"
       
       
       
+      
+      <tr>
+        <th scope="row">Data collection calendar </th>
+        <td>
+          
+            <p>Quarterly (published here as annual values).</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Data release calendar </th>
+        <td>
+          
+            <p>Updated annually after CBCS provides the Q4 figures.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Comment and limitations </th>
+        <td>
+          
+            <p>(1) Coverage: the series covers only local commercial banks operating in Curaçao. International banks, savings banks, credit unions and other financial institutions are not included. (2) Basis of compilation: the figures are compiled on an island-level basis for Curaçao. The Financial Soundness Indicators that CBCS reports to the IMF for Curaçao are compiled on a consolidated basis, so the two series can differ. (3) 2025: the fall in Tier 1 capital to assets and the rise in liquid assets to short-term liabilities reflect changes in the balance-sheet structure of the banking sector, including an increase in total assets, not a change in methodology.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Method of computation </th>
+        <td>
+          
+            <p>CBCS compiles the indicators from supervisory reports of the local commercial banks operating in Curaçao. Seven indicators are reported, as defined by the IMF: (1) Regulatory Tier 1 capital to assets; (2) Regulatory Tier 1 capital to risk-weighted assets; (3) Non-performing loans net of provisions to capital; (4) Non-performing loans to total gross loans; (5) Return on assets; (6) Liquid assets to short-term liabilities; (7) Net open position in foreign exchange to capital. CBCS produces the indicators quarterly; the value published for each year is the Q4 value, the position as at 31 December. Return on assets is annualised year-to-date, so the Q4 value covers the full year.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
         
           
       
@@ -606,28 +2534,19 @@ data-event-label="Change to Publications tab"
       
       
       
-        
+      
+      <tr>
+        <th scope="row">Comparability/deviation from international standards </th>
+        <td>
           
-      
-      
-      
-        
+            <p>The IMF, the custodian agency, publishes Financial Soundness Indicators for Curaçao in the UN SDG Global Database. Those figures are compiled on a consolidated basis and differ in level from the island-level series published here; for example, Tier 1 capital to risk-weighted assets for 2023 is 16.7% in the UN database and 22.2% here. CBCS advises that the island-level series is the most appropriate representation of banking-sector conditions in Curaçao for national SDG reporting.</p>
+
           
-      
-      
-      
+        </td>
+        </tr>
         
-          
       
-      
-      
-        
-          
-      
-      
-      
-        
-          
+  
       
       
       
@@ -636,38 +2555,33 @@ data-event-label="Change to Publications tab"
       
       
       
-        
+      
+      <tr>
+        <th scope="row">Data last updated </th>
+        <td>
           
-      
-      
-      
-        
+            Dec 22, 2026
           
-      
-      
-      
+        </td>
+        </tr>
         
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Metadata last updated </th>
+        <td>
           
-      
-      
-      
+            Dec 22, 2026
+          
+        </td>
+        </tr>
         
-          
       
-      
-      
-        
-          
-      
-      
-      
-        
-          
-      
-      
-      
-        
-          
+  
   
   
   
@@ -982,6 +2896,263 @@ data-event-label="Change to Publications tab"
 
 
 
+  <div class="row">
+  
+    
+    
+    <div class="col-md-6">
+      
+        <h4 class="sr-only">Source 1</h4>
+      
+      
+      <table class="table metadata-content">
+  <tbody>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Organisation </th>
+        <td>
+          
+            <p>Centrale Bank van Curaçao en Sint Maarten (CBCS)</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Periodicity </th>
+        <td>
+          
+            <p>Quarterly</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Geographical coverage </th>
+        <td>
+          
+            <p>Curaçao</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Link to data source </th>
+        <td>
+          
+            
+            
+            
+            
+            
+              <a href="https://www.centralbank.cw/" target="_blank">
+                Centrale Bank van Curaçao en Sint Maarten <span class="visuallyhidden">opens in a new window</span>
+              </a>
+            
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+      
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Statistical classification </th>
+        <td>
+          
+            <p>Supervisory data of local commercial banks</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+      
+      
+      
+        
+          
+      
+      
+      
+      
+      <tr>
+        <th scope="row">Other information </th>
+        <td>
+          
+            <p>Figures received from CBCS in November 2026, covering Q4 2017 to Q4 2025. Methodological note provided by CBCS in December 2026.</p>
+
+          
+        </td>
+        </tr>
+        
+      
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </tbody>
+</table>
+
+    </div>
+    
+  </div>
+
 
             </article>
         </div>
@@ -1045,13 +3216,13 @@ data-event-label="Change to Publications tab"
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Search';</script>
 
-<script src='/sdg-site/assets/js/sdg.js?v=20261221135143'></script>
+<script src='/sdg-site/assets/js/sdg.js?v=20261222183527'></script>
 
 
 
     
     
-    <script src="/sdg-site/assets/js/custom.js?v=20261221135143"></script><script>
+    <script src="/sdg-site/assets/js/custom.js?v=20261222183527"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
