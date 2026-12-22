@@ -140,7 +140,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261222183527">
+        <link rel="stylesheet" href="/sdg-site/assets/css/style.css?v=20261222195852">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -497,7 +497,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('computation_units', "");
+        var currentValue = normalizeCurrentValue('computation_units', "Number per 100,000 adults");
         var propertyEditor = editor.getEditor('root.computation_units');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -525,7 +525,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('data_footnote', "");
+        var currentValue = normalizeCurrentValue('data_footnote', "ATMs of commercial banks with a cash withdrawal function, divided by the average CBS population aged 15 and over. The lower value in 2023 comes from the population figures: the number of ATMs did not change. Sources: Centrale Bank van Curaçao en Sint Maarten (CBCS) and CBS Curaçao.");
         var propertyEditor = editor.getEditor('root.data_footnote');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -541,7 +541,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('data_notice_class', "");
+        var currentValue = normalizeCurrentValue('data_notice_class', "warning");
         var propertyEditor = editor.getEditor('root.data_notice_class');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -555,7 +555,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('data_notice_heading', "");
+        var currentValue = normalizeCurrentValue('data_notice_heading', "Partial data");
         var propertyEditor = editor.getEditor('root.data_notice_heading');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -569,7 +569,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('data_notice_text', "");
+        var currentValue = normalizeCurrentValue('data_notice_text', "This indicator has two components. Only component (b), ATMs per 100,000 adults, is available. Component (a), commercial bank branches per 100,000 adults, is not yet reported because the published number of branches covers Curaçao and Sint Maarten together. The ATM figures for 2023 and 2024 are provisional.");
         var propertyEditor = editor.getEditor('root.data_notice_text');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -731,7 +731,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('graph_title', "global_indicators.8-10-1-title");
+        var currentValue = normalizeCurrentValue('graph_title', "Automated teller machines (ATMs) per 100,000 adults, Curaçao");
         var propertyEditor = editor.getEditor('root.graph_title');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -775,7 +775,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('indicator_name', "global_indicators.8-10-1-title");
+        var currentValue = normalizeCurrentValue('indicator_name', "(a) Number of commercial bank branches per 100,000 adults and (b) number of automated teller machines (ATMs) per 100,000 adults");
         var propertyEditor = editor.getEditor('root.indicator_name');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -819,7 +819,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('page_content', "");
+        var currentValue = normalizeCurrentValue('page_content', "This indicator measures access to banking services through the number of ATMs for every 100,000 persons aged 15 and over. In 2024, there were 126 ATMs in Curaçao, or 94.1 for every 100,000 adults, compared with 103.8 in 2015.");
         var propertyEditor = editor.getEditor('root.page_content');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -873,7 +873,7 @@ data-event-label="high"
 
     
       try {
-        var currentValue = normalizeCurrentValue('reporting_status', "notstarted");
+        var currentValue = normalizeCurrentValue('reporting_status', "complete");
         var propertyEditor = editor.getEditor('root.reporting_status');
         propertyEditor.setValue(null);
         propertyEditor.setValue(currentValue);
@@ -1050,13 +1050,13 @@ data-event-label="high"
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Search';</script>
 
-<script src='/sdg-site/assets/js/sdg.js?v=20261222183527'></script>
+<script src='/sdg-site/assets/js/sdg.js?v=20261222195852'></script>
 
 
 
     
     
-    <script src="/sdg-site/assets/js/custom.js?v=20261222183527"></script><script>
+    <script src="/sdg-site/assets/js/custom.js?v=20261222195852"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
